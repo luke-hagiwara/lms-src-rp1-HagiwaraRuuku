@@ -76,8 +76,8 @@
 	<script type="text/javascript" th:inline="javascript">
 		//画面遷移時に過去日勤怠に未入力があった場合の注意喚起
 		window.onload = function(){
-			const notEnterFlg = false;
-			if (notEnterFlg = false){
+			const notEntryFlg = /*[[${notEntryFlg}]]*/ false;
+			if (notEntryFlg){
 				alert("過去日の勤怠に未入力があります。");
 			}
 		};
