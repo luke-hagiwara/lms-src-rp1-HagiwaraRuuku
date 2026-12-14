@@ -40,13 +40,17 @@ public class AttendanceController {
 	 * @throws ParseException
 	 */
 	@RequestMapping(path = "/detail", method = RequestMethod.GET)
-	public String index(Model model) {
+	public String index(Model model) throws ParseException {
 
 		// 勤怠一覧の取得
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-
+		
+		// 未入力件数があるのかを「true」または「false」でnotEntryFlgに代入
+		boolean notEntryFlg = studentAttendanceService.notEntryCheck();
+		model.addAttribute("notEntryFlg", notEntryFlg);
+		
 		return "attendance/detail";
 	}
 

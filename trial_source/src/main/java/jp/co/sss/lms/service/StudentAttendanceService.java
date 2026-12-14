@@ -333,5 +333,19 @@ public class StudentAttendanceService {
 		// 完了メッセージ
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
-
+	
+	/**
+	 * 未入力件数チェック
+	 * 
+	 * @param attendanceType
+	 * @return 未入力件数の有無
+	 */
+	public boolean notEntryCheck() throws ParseException {
+	    Date trainingDate = attendanceUtil.getTrainingDate();
+	    // 未入力件数取得
+	    int notEntryCount = tStudentAttendanceMapper.notEntryCount(loginUserDto.getLmsUserId(), trainingDate, Constants.DB_FLG_FALSE);
+	    // notEntryCountの件数が0より多ければ「true」,そうでないなら「false」
+	    return notEntryCount > 0;
+	}
+	
 }

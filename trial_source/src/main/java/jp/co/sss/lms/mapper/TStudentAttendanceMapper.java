@@ -65,4 +65,15 @@ public interface TStudentAttendanceMapper {
 	 */
 	Boolean update(TStudentAttendance tStudentAttendance);
 
+	/**
+	 * 未入力件数取得
+	 * 
+	 * @param lmsUserId
+	 * @param deleteFlg
+	 * @return 未入力件数
+	 */
+	Integer notEntryCount(@Param("lmsUserId") Integer lmsUserId,
+            @Param("trainingDate") Date trainingDate,
+            @Param("deleteFlg") Short deleteFlg);
+
 }
