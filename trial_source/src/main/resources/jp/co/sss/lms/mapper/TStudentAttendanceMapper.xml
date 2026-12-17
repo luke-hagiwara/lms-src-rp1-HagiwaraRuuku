@@ -88,7 +88,7 @@
 	
 	<!-- 萩原 Task25 -->
 	<!-- 未入力件数取得 -->
-	<select id="notEntryCount" resultType="int">
+	<select id="notEnterCount" resultType="int">
 		SELECT COUNT(*) 
 		FROM t_student_attendance 
 		WHERE lms_user_id = #{lmsUserId} 

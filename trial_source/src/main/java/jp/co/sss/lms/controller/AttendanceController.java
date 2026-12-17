@@ -47,9 +47,9 @@ public class AttendanceController {
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 		// 萩原 Task25
-		// 未入力件数があるのかを「true」または「false」でnotEntryFlgに代入
-		boolean notEntryFlg = studentAttendanceService.notEntryCheck();
-		model.addAttribute("notEntryFlg", notEntryFlg);
+		// 未入力件数があるのかを「true」または「false」でnotEnterFlgに代入
+		boolean notEnterFlg = studentAttendanceService.notEnterCheck();
+		model.addAttribute("notEnterFlg", notEnterFlg);
 		
 		return "attendance/detail";
 	}

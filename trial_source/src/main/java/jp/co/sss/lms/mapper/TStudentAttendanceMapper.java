@@ -72,7 +72,7 @@ public interface TStudentAttendanceMapper {
 	 * @param deleteFlg
 	 * @return 未入力件数
 	 */
-	Integer notEntryCount(@Param("lmsUserId") Integer lmsUserId,
+	Integer notEnterCount(@Param("lmsUserId") Integer lmsUserId,
             @Param("trainingDate") Date trainingDate,
             @Param("deleteFlg") Short deleteFlg);
 

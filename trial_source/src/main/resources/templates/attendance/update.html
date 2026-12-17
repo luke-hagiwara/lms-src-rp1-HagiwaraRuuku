@@ -109,7 +109,11 @@
 </body>
 </html>
 
-<script>
-	console.log("Hello");
-	//console.log("Hello", [[${attendanceForm.attendanceList}]]);
+<script type="text/javascript" th:inline="javascript">
+	window.onload = function(){
+		const notEntryFlg = /*[[${notEntryFlg}]]*/ false;
+		if (notEntryFlg){
+			alert("更新します。よろしいですか？");
+		}
+	};
 </script>

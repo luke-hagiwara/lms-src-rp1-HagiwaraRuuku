@@ -356,12 +356,12 @@ public class StudentAttendanceService {
 	 * @param attendanceType
 	 * @return 未入力件数の有無
 	 */
-	public boolean notEntryCheck() throws ParseException {
+	public boolean notEnterCheck() throws ParseException {
 	    Date trainingDate = attendanceUtil.getTrainingDate();
 	    // 未入力件数取得
-	    int notEntryCount = tStudentAttendanceMapper.notEntryCount(loginUserDto.getLmsUserId(), trainingDate, Constants.DB_FLG_FALSE);
-	    // notEntryCountの件数が0より多ければ「true」,そうでないなら「false」
-	    return notEntryCount > 0;
+	    int notEnterCount = tStudentAttendanceMapper.notEnterCount(loginUserDto.getLmsUserId(), trainingDate, Constants.DB_FLG_FALSE);
+	    // notEnterCountの件数が0より多ければ「true」,そうでないなら「false」
+	    return notEnterCount > 0;
 	}
 	
 	/**
