@@ -46,5 +46,21 @@ public class DailyAttendanceForm {
 	private String courseName;
 	/** インデックス */
 	private String index;
+	/** 出勤時間 */
+	private Integer hourStartTime;
+	/** 出勤時間（画面表示用） */
+	private String hourStartTimeValue;
+	/** 出勤分 */
+	private Integer minuteStartTime;
+	/** 出勤分（画面表示用） */
+	private String minuteStartTimeValue;
+	/** 退勤時間 */
+	private Integer hourEndTime;
+	/** 退勤時間（画面表示用） */
+	private String hourEndTimeValue;
+	/** 退勤分 */
+	private Integer minuteEndTime;
+	/** 退勤分（画面表示用） */
+	private String minuteEndTimeValue;
 
 }
