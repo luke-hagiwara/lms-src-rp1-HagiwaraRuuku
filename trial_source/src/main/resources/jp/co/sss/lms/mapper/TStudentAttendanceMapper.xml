@@ -86,6 +86,7 @@
 		WHERE student_attendance_id = #{studentAttendanceId}
 	</update>
 	
+	<!-- 萩原 Task25 -->
 	<!-- 未入力件数取得 -->
 	<select id="notEntryCount" resultType="int">
 		SELECT COUNT(*) 

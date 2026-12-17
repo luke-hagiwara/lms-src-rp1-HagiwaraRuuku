@@ -46,7 +46,7 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
+		// 萩原 Task25
 		// 未入力件数があるのかを「true」または「false」でnotEntryFlgに代入
 		boolean notEntryFlg = studentAttendanceService.notEntryCheck();
 		model.addAttribute("notEntryFlg", notEntryFlg);
@@ -136,7 +136,7 @@ public class AttendanceController {
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
-		
+		// 萩原 Task26
 		// フォーマット変更 hh:mm
 		studentAttendanceService.formatConversion(attendanceForm);
 		// 更新

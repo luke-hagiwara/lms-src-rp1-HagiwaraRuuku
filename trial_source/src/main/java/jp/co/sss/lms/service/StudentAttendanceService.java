@@ -219,6 +219,7 @@ public class StudentAttendanceService {
 		attendanceForm.setUserName(loginUserDto.getUserName());
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+		// 萩原 Task26
 		// プルダウンに値をセット
 		attendanceForm.setHourTimes(attendanceUtil.setHourTime());
 		attendanceForm.setMinuteTimes(attendanceUtil.setMinuteTime());
@@ -239,12 +240,13 @@ public class StudentAttendanceService {
 			dailyAttendanceForm
 					.setTrainingDate(dateUtil.toString(attendanceManagementDto.getTrainingDate()));
 			
-			
+			//萩原 Task26
+			//出勤時間を時と分に分解してプルダウンに代入
 			if (attendanceManagementDto.getTrainingStartTime() != null) {
 				dailyAttendanceForm.setHourStartTime(attendanceUtil.getHour(attendanceManagementDto.getTrainingStartTime()));
 				dailyAttendanceForm.setMinuteStartTime(attendanceUtil.getMinute(attendanceManagementDto.getTrainingStartTime()));
 			}
-			
+			//退勤時間を時と分に分解してプルダウンに代入
 			if (attendanceManagementDto.getTrainingEndTime() != null) {
 				dailyAttendanceForm.setHourEndTime(attendanceUtil.getHour(attendanceManagementDto.getTrainingEndTime()));
 				dailyAttendanceForm.setMinuteEndTime(attendanceUtil.getMinute(attendanceManagementDto.getTrainingEndTime()));
@@ -350,7 +352,7 @@ public class StudentAttendanceService {
 	
 	/**
 	 * 未入力件数チェック
-	 * 
+	 * @author 萩原 - Task25
 	 * @param attendanceType
 	 * @return 未入力件数の有無
 	 */
@@ -364,7 +366,7 @@ public class StudentAttendanceService {
 	
 	/**
 	 * フォーマット変更 hh:mm
-	 * 
+	 * @author 萩原 - Task26
 	 * @param attendanceType
 	 * @return 出勤退勤時間 hh:mm
 	 */

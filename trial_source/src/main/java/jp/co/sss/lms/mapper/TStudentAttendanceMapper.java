@@ -67,7 +67,7 @@ public interface TStudentAttendanceMapper {
 
 	/**
 	 * 未入力件数取得
-	 * 
+	 * @author 萩原 - Task25
 	 * @param lmsUserId
 	 * @param deleteFlg
 	 * @return 未入力件数

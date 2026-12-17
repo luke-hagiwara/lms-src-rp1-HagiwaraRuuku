@@ -149,7 +149,7 @@ public class AttendanceUtil {
 
 	/**
 	 * 時間取得
-	 * 
+	 * @author 萩原 - Task26
 	 * @return 時間
 	 */
 	public LinkedHashMap<Integer, String> setHourTime() {
@@ -163,7 +163,7 @@ public class AttendanceUtil {
 	
 	/**
 	 * 分取得
-	 * 
+	 * @author 萩原 - Task26
 	 * @return 分
 	 */
 	public LinkedHashMap<Integer, String> setMinuteTime() {
@@ -177,7 +177,7 @@ public class AttendanceUtil {
 	
 	/**
 	 * 出勤退勤時間を分解 hh
-	 * 
+	 * @author 萩原 - Task26
 	 * @return 時間
 	 */
 	public Integer getHour (String time) {
@@ -192,7 +192,7 @@ public class AttendanceUtil {
 	
 	/**
 	 * 出勤退勤時間を分解 ㎜
-	 * 
+	 * @author 萩原 - Task26
 	 * @return 分
 	 */
 	public Integer getMinute (String time) {
