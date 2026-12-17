@@ -147,4 +147,61 @@ public class AttendanceUtil {
 		return false;
 	}
 
+	/**
+	 * 時間取得
+	 * 
+	 * @return 時間
+	 */
+	public LinkedHashMap<Integer, String> setHourTime() {
+		LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+		map.put(null, "");
+		for (int i = 0; i < 24; i++) {
+			map.put(i,String.format("%02d", i) );
+		}
+		return map;
+	}
+	
+	/**
+	 * 分取得
+	 * 
+	 * @return 分
+	 */
+	public LinkedHashMap<Integer, String> setMinuteTime() {
+		LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+		map.put(null, "");
+		for (int i = 0; i < 60; i++) {
+			map.put(i,String.format("%02d", i) );
+		}
+		return map;
+	}
+	
+	/**
+	 * 出勤退勤時間を分解 hh
+	 * 
+	 * @return 時間
+	 */
+	public Integer getHour (String time) {
+		if (time == null || time.isBlank()) {
+	        return null;          // 未入力は null(または空)として扱う
+	    }
+		String[] times = time.split(":");
+	        int hour = Integer.parseInt(times[0]);
+	        int minute = Integer.parseInt(times[1]);
+	        return hour;
+	}
+	
+	/**
+	 * 出勤退勤時間を分解 ㎜
+	 * 
+	 * @return 分
+	 */
+	public Integer getMinute (String time) {
+		if (time == null || time.isBlank()) {
+	        return null;          // 未入力は null(または空)として扱う
+	    }
+		String[] times = time.split(":");
+	        int hour = Integer.parseInt(times[0]);
+	        int minute = Integer.parseInt(times[1]);
+	        return minute;
+	}
 }

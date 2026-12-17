@@ -219,6 +219,9 @@ public class StudentAttendanceService {
 		attendanceForm.setUserName(loginUserDto.getUserName());
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+		// プルダウンに値をセット
+		attendanceForm.setHourTimes(attendanceUtil.setHourTime());
+		attendanceForm.setMinuteTimes(attendanceUtil.setMinuteTime());
 
 		// 途中退校している場合のみ設定
 		if (loginUserDto.getLeaveDate() != null) {
@@ -235,8 +238,19 @@ public class StudentAttendanceService {
 					.setStudentAttendanceId(attendanceManagementDto.getStudentAttendanceId());
 			dailyAttendanceForm
 					.setTrainingDate(dateUtil.toString(attendanceManagementDto.getTrainingDate()));
-			dailyAttendanceForm
-					.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
+			
+			
+			if (attendanceManagementDto.getTrainingStartTime() != null) {
+				dailyAttendanceForm.setHourStartTime(attendanceUtil.getHour(attendanceManagementDto.getTrainingStartTime()));
+				dailyAttendanceForm.setMinuteStartTime(attendanceUtil.getMinute(attendanceManagementDto.getTrainingStartTime()));
+			}
+			
+			if (attendanceManagementDto.getTrainingEndTime() != null) {
+				dailyAttendanceForm.setHourEndTime(attendanceUtil.getHour(attendanceManagementDto.getTrainingEndTime()));
+				dailyAttendanceForm.setMinuteEndTime(attendanceUtil.getMinute(attendanceManagementDto.getTrainingEndTime()));
+			}
+			
+			dailyAttendanceForm.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
 			dailyAttendanceForm.setTrainingEndTime(attendanceManagementDto.getTrainingEndTime());
 			if (attendanceManagementDto.getBlankTime() != null) {
 				dailyAttendanceForm.setBlankTime(attendanceManagementDto.getBlankTime());
@@ -348,4 +362,36 @@ public class StudentAttendanceService {
 	    return notEntryCount > 0;
 	}
 	
+	/**
+	 * フォーマット変更 hh:mm
+	 * 
+	 * @param attendanceType
+	 * @return 出勤退勤時間 hh:mm
+	 */
+	public void formatConversion(AttendanceForm attendanceForm) {
+		if (attendanceForm == null || attendanceForm.getAttendanceList() == null) {
+            return;
+        }
+		// 取得件数ループ
+		for (DailyAttendanceForm  dailyAttendanceForm : attendanceForm.getAttendanceList()) {
+
+            // 出勤の「時」「分」が共に入力されている場合
+            if (dailyAttendanceForm.getHourStartTime() != null && dailyAttendanceForm.getMinuteStartTime() != null) {
+            	// フォーマットを変更して出勤時間にセット
+            	dailyAttendanceForm.setTrainingStartTime(
+                    String.format("%02d:%02d",
+                    		dailyAttendanceForm.getHourStartTime(),
+                    		dailyAttendanceForm.getMinuteStartTime()));
+            }
+
+            //  退勤の「時」「分」が共に入力されている場合
+            if (dailyAttendanceForm.getHourEndTime() != null && dailyAttendanceForm.getMinuteEndTime() != null) {
+            	// フォーマットを変更して退勤時間にセット
+            	dailyAttendanceForm.setTrainingEndTime(
+                    String.format("%02d:%02d",
+                    	dailyAttendanceForm.getHourEndTime(),
+                    	dailyAttendanceForm.getMinuteEndTime()));
+            }
+        }
+	}
 }
