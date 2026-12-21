@@ -8,6 +8,8 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -395,5 +397,67 @@ public class StudentAttendanceService {
                     	dailyAttendanceForm.getMinuteEndTime()));
             }
         }
+	}
+	
+	/**
+	 * 勤怠入力チェック
+	 * @author 萩原 - Task27
+	 * @param attendanceType
+	 * @return エラーメッセージ
+	 */
+	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result) {
+		if (result.hasErrors()) {
+			return;
+		}
+		List<DailyAttendanceForm> list = attendanceForm.getAttendanceList();
+		
+		String message1;
+		String message2;
+		
+		// 取得件数ループ
+		for (int i = 0; i < list.size(); i++) {
+			DailyAttendanceForm form = list.get(i);
+			
+			// 備考の文字数チェック 100文字以内
+			if (form.getNote() != null && form.getNote().length() > 100) {
+				message1 = messageUtil.getMessage("note"); // 備考
+				message2 = messageUtil.getMessage("length"); // 100
+				// 
+				result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].note",messageUtil.getMessage("maxlength", new String[] { message1, message2 })));
+			}
+			// 出勤の「時」だけ、「分」だけといった片側未入力チェック
+			if ((form.getHourStartTime() != null && form.getMinuteStartTime() == null) || (form.getHourStartTime() == null && form.getMinuteStartTime() != null)) {
+				message1 = messageUtil.getMessage("startTime"); // 出勤時間
+				if (form.getHourStartTime() == null) {
+					// エラーメッセージ
+					result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].hourStartTime",messageUtil.getMessage("input.invalid", new String[] { message1 })));
+				}else{
+					// 
+					result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].minuteStartTime",messageUtil.getMessage("input.invalid", new String[] { message1 })));
+				}
+			}
+			// 退勤の「時」だけ、「分」だけといった片側未入力チェック
+			if ((form.getHourEndTime() != null && form.getMinuteEndTime() == null) || (form.getHourEndTime() == null && form.getMinuteEndTime() != null)) {
+				message1 = messageUtil.getMessage("endTime"); // 退勤時間
+				if (form.getHourEndTime() == null) {
+					//
+					result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].hourEndTime",messageUtil.getMessage("input.invalid", new String[] { message1 })));
+				}else{
+					// 
+					result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].minuteEndTime",messageUtil.getMessage("input.invalid", new String[] { message1 })));
+				}
+			}
+			// [if 中抜け時間が入力されている場合] 出退勤の差分から計算される最大受講時間よりも中抜け時間が長くないかチェック
+			if (form.getBlankTime() != null) {
+				// 中抜け時間が勤務時間を超えています。
+				result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].blankTime",messageUtil.getMessage("attendance.blankTimeError")));
+			}
+		}
 	}
 }

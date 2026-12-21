@@ -14,6 +14,7 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
+import jp.co.sss.lms.util.AttendanceUtil;
 import jp.co.sss.lms.util.Constants;
 
 /**
@@ -29,6 +30,8 @@ public class AttendanceController {
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
+	@Autowired
+	private AttendanceUtil attendanceUtil;
 
 	/**
 	 * 勤怠管理画面 初期表示
@@ -130,6 +133,7 @@ public class AttendanceController {
 	 * @param attendanceForm
 	 * @param model
 	 * @param result
+	 * @param attendanceUtil 
 	 * @return 勤怠管理画面
 	 * @throws ParseException
 	 */
@@ -139,6 +143,21 @@ public class AttendanceController {
 		// 萩原 Task26
 		// フォーマット変更 hh:mm
 		studentAttendanceService.formatConversion(attendanceForm);
+		
+		// 萩原 Task27
+		// 更新前のチェック
+		studentAttendanceService.updateInputCheck(attendanceForm, result);
+		if (result.hasErrors()) {
+			// プルダウンに値を再セット
+			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+		    attendanceForm.setHourTimes(attendanceUtil.setHourTime());
+		    attendanceForm.setMinuteTimes(attendanceUtil.setMinuteTime());
+			// 一覧の再取得
+			List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
+					.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
+			model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
+			return "attendance/update";
+		}
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);
