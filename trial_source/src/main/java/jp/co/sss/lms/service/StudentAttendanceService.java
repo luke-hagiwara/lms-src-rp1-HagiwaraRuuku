@@ -473,6 +473,16 @@ public class StudentAttendanceService {
 				}
 				// 中抜け時間が入力されている場合
 				if (form.getBlankTime() != null) {
+					if((form.getHourStartTime() == null && form.getMinuteStartTime() == null) && (form.getHourEndTime() == null && form.getMinuteEndTime() == null)) {
+						message1 = messageUtil.getMessage("startTime"); // 出勤時間
+						message2 = messageUtil.getMessage("endTime"); // 退勤時間
+						// 出勤時間が正しく入力されていません。
+						result.addError(new FieldError(result.getObjectName(),
+								"attendanceList[" + i + "].blankTime",messageUtil.getMessage("input.invalid", new String[] { message1 })));
+						// 退勤時間が正しく入力されていません。
+						result.addError(new FieldError(result.getObjectName(),
+								"attendanceList[" + i + "].blankTime",messageUtil.getMessage("input.invalid", new String[] { message2 })));
+					}
 					int start = form.getHourStartTime() * 60 + form.getMinuteStartTime(); // 出勤時間を分に(出勤時間(時)×60＋出勤時間(分))
 					int end = form.getHourEndTime() * 60 + form.getMinuteEndTime(); //退勤時間を分に(退勤時間(時)×60＋退勤時間(分))
 					int total = end - start; // 受講時間(分)
