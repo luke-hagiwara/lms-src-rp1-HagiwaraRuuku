@@ -452,11 +452,37 @@ public class StudentAttendanceService {
 						"attendanceList[" + i + "].minuteEndTime",messageUtil.getMessage("input.invalid", new String[] { message1 })));
 				}
 			}
-			// [if 中抜け時間が入力されている場合] 出退勤の差分から計算される最大受講時間よりも中抜け時間が長くないかチェック
-			if (form.getBlankTime() != null) {
-				// 中抜け時間が勤務時間を超えています。
+			// 出勤時間に入力なし＆退勤時間に入力ありの場合
+			if ((form.getHourStartTime() == null && form.getMinuteStartTime() == null) && (form.getHourEndTime() != null && form.getMinuteEndTime() != null)) {
+				// 出勤情報がないため退勤情報を入力出来ません。
 				result.addError(new FieldError(result.getObjectName(),
-						"attendanceList[" + i + "].blankTime",messageUtil.getMessage("attendance.blankTimeError")));
+						"attendanceList[" + i + "].hourStartTime",messageUtil.getMessage("attendance.punchInEmpty")));
+				result.addError(new FieldError(result.getObjectName(),
+						"attendanceList[" + i + "].minuteStartTime",""));
+			}
+			// 出勤時間および退勤時間の両方に入力があり
+			if ((form.getHourStartTime() != null && form.getMinuteStartTime() != null) && (form.getHourEndTime() != null && form.getMinuteEndTime() != null)) {
+				// 出勤時間 ＞ 退勤時間の場合
+				if((form.getHourStartTime() > form.getHourEndTime()) || (form.getHourStartTime() == form.getHourEndTime() && form.getMinuteStartTime() > form.getMinuteEndTime())) {
+					message1 = String.valueOf(i + 1) + "行目"; // エラーの行
+					// 退勤時刻[{0}]は出勤時刻[{0}]より後でなければいけません。
+					result.addError(new FieldError(result.getObjectName(),
+							"attendanceList[" + i + "].hourEndTime",messageUtil.getMessage("attendance.trainingTimeRange", new String[] { message1 })));
+					result.addError(new FieldError(result.getObjectName(),
+							"attendanceList[" + i + "].minuteEndTime",""));
+				}
+				// 中抜け時間が入力されている場合
+				if (form.getBlankTime() != null) {
+					int start = form.getHourStartTime() * 60 + form.getMinuteStartTime(); // 出勤時間を分に(出勤時間(時)×60＋出勤時間(分))
+					int end = form.getHourEndTime() * 60 + form.getMinuteEndTime(); //退勤時間を分に(退勤時間(時)×60＋退勤時間(分))
+					int total = end - start; // 受講時間(分)
+					// 出退勤の差分から計算される最大受講時間よりも中抜け時間が長くないかチェック
+					if((form.getBlankTime() >= total)) {
+						// 中抜け時間が勤務時間を超えています。
+						result.addError(new FieldError(result.getObjectName(),
+								"attendanceList[" + i + "].blankTime",messageUtil.getMessage("attendance.blankTimeError")));
+					}
+				}
 			}
 		}
 	}
