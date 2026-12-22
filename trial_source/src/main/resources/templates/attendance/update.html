@@ -22,7 +22,9 @@
 	<!-- エラーメッセージ -->
 	<th:block th:if="${#fields.hasErrors('${attendanceForm.*}')}" id="error">
     	<ul style="padding-left: 0; list-style: none;">
-			<li><span th:text="'*'+ ${#fields.errors('${attendanceForm.*}')}" class="help-inline error"></span></li>
+			<li th:each="err: ${#fields.errors('${attendanceForm.*}')}" th:unless="${#strings.isEmpty(err)}">
+				<span class="help-inline error" th:text="|* ${err}|"></span>
+			</li>
 		</ul>
 	</th:block>
 
@@ -76,7 +78,7 @@
 								<!-- 退勤時 -->
 								<td class="w70">
 									<select th:name="|attendanceList[${stat.index}].hourEndTime|" class="form-control"
-										th:classappend="${#fields.hasErrors('${attendanceForm.attendanceList[__${stat.index}__].minuteEndTime}')} ? 'errorInput'">
+										th:classappend="${#fields.hasErrors('${attendanceForm.attendanceList[__${stat.index}__].hourEndTime}')} ? 'errorInput'">
 										<option th:each="hourTime : ${attendanceForm.hourTimes}" th:value="${hourTime.key}" th:inline="text" class="form-control" 
 											th:selected="${hourTime.key == dailyAttendanceForm.hourEndTime}">[[${hourTime.value}]]</option>
 									</select>
