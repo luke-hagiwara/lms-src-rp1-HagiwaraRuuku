@@ -37,6 +37,8 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w140">コース内容</th>
+							<!-- 萩原 Task28 -->
+							<th class="w60"></th>
 							<th class="w150" colspan="3">出勤</th>
 							<th class="w150" colspan="3">退勤</th>
 							<th class="w80">中抜け時間</th>
@@ -57,6 +59,9 @@
 								</th:block>
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w140">[[${dailyAttendanceForm.sectionName}]]</td>
+								<!-- 萩原 Task28 -->
+								<!-- 定時ボタン -->
+								<td class="w60"><input type="button" class="btn btn-success default-button" value="定時" /></td>
 								<!-- 萩原 Task26 -->
 								<!-- 出勤時 -->
 								<td class="w70">
@@ -132,6 +137,30 @@
 		function confirmUpdate() {
     		return confirm('更新します。よろしいですか？');
 		}
+		
+		// 萩原 Task28
+		// 定時ボタンが押されたとき
+		document.addEventListener('DOMContentLoaded', function () {
+			// 定時設定(9時～18時)
+			const STANDARD_WORK_TIME = {
+					hourStartTime:   '9', // 出勤時間(時)
+					minuteStartTime: '0', // 出勤時間(分)
+					hourEndTime:    '18', // 退勤時間(時)
+					minuteEndTime:   '0', // 退勤時間(分)
+			};
+			// 「定時」ボタンを1つずつ取り出す
+			document.querySelectorAll('.default-button').forEach(function (inputStandardTime) {
+				// ボタンがクリックされたとき
+				inputStandardTime.addEventListener('click', function () {
+					// 押されたボタンがある行(tr)を取得
+					const row = inputStandardTime.closest('tr');
+					Object.keys(STANDARD_WORK_TIME).forEach(function (field) {
+						const select = row.querySelector("select[name$='." + field + "']");
+						if (select) select.value = STANDARD_WORK_TIME[field];
+					});
+				});
+			});
+		});
 	</script>
 
 </body>
