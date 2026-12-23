@@ -32,8 +32,9 @@
 		<div class="bs-component col-sm-12">
 
 			<form th:action="@{/attendance/update}" method="post">
+
 				<table class="table table-hover dataTable no-footer">
-					<thead>
+					<thead style="display: block;">
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w140">コース内容</th>
@@ -46,8 +47,8 @@
 							<th class="w140">備考</th>
 						</tr>
 					</thead>
-					<tbody>
-						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}" style="display: block; overflow-y: scroll; height: 560px;">
+					<tbody style="display: block; overflow-y: scroll; height: 560px;">
+						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}">
 							<tr>
 								<th:block>
 									<input type="hidden" th:name="|attendanceList[${stat.index}].isToday|" th:value="${dailyAttendanceForm.isToday}" />
@@ -109,7 +110,8 @@
 								<td class="w70">[[${dailyAttendanceForm.statusDispName}]]</td>
 								<!-- 備考 -->
 								<td class="w140">
-									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control" th:classappend="${#fields.hasErrors('${attendanceForm.attendanceList[__${stat.index}__].note}')} ? 'errorInput'"></input>
+									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control"
+										th:classappend="${#fields.hasErrors('${attendanceForm.attendanceList[__${stat.index}__].note}')} ? 'errorInput'"></input>
 								</td>
 							</tr>
 						</th:block>
